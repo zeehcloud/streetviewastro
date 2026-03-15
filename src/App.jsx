@@ -1029,6 +1029,7 @@ export default function App() {
                     debouncedReverseGeocode(lat, lng)
                     if (markerRef.current) markerRef.current.setPosition({ lat, lng })
                     if (mapRef.current) mapRef.current.panTo({ lat, lng })
+                    panoramaRef.current.setVisible(true)
                     panoramaRef.current.setPosition(data.location.latLng)
                 } else {
                     // No coverage — snap marker back to last known good location
@@ -1112,10 +1113,6 @@ export default function App() {
                     debouncedReverseGeocode(lat, lng)
                     if (markerRef.current) markerRef.current.setPosition({ lat, lng })
                     if (mapRef.current) mapRef.current.panTo({ lat, lng })
-                })
-                // Hide panorama until tiles are loaded to avoid black flash
-                panoramaRef.current.addListener('tiles_loaded', () => {
-                    panoramaRef.current.setVisible(true)
                 })
 
             } else {
